@@ -1,15 +1,52 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vagocat Service Status</title><meta name="description" content="Current status of Vagocat hosting, email, domains and account services.">
-<link rel="icon" href="favicon-32.png"><link rel="canonical" href="https://status.vagocat.com/">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="canonical" href="https://status.vagocat.com/">
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d1117;color:#e5e7eb;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:#a78bfa}header{border-bottom:2px solid #30363d}.w{max-width:860px;margin:auto;padding:0 16px}header .w{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:12px}
-header img{height:42px;display:block}nav a{color:#e5e7eb;text-decoration:none;margin-left:18px}h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.2;margin:44px 0 18px}h2{margin:46px 0 14px;font-size:1.3rem}
-.box{background:#161b22;border:1px solid #30363d;box-shadow:4px 4px 0 #673da6;padding:16px 20px;margin:0 0 16px}.banner{border-left:6px solid var(--c);font-weight:650;font-size:1.1rem}
-.row{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #30363d}.row:last-child{border:0}.list{padding:2px 20px}.s{color:var(--c);font-weight:600;text-align:right}.s:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
-.operational{--c:#22c55e}.maintenance{--c:#60a5fa}.partial{--c:#f59e0b}.major{--c:#ef4444}.unknown{--c:#9ca3af}
-.m{color:#9ca3af;font-size:.9rem;margin:4px 0}.body{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}h3{margin:0;font-size:1.05rem}details{border-bottom:1px solid #30363d;padding:14px 0}summary{cursor:pointer;font-weight:600}footer{margin:56px 0 30px;color:#9ca3af;font-size:.9rem}
-</style></head><body><header><div class="w"><a href="/"><img src="logo-h120.png" alt="Vagocat"></a><nav><a href="https://vagocat.com">Website</a><a href="https://vagocat.com/contact">Support</a></nav></div></header>
+/* 2026-12-09: restyled like vagocat.com (Nothing-style kit): light, black, thin lines, glowing status lights. Words + script unchanged. */
+@font-face{font-family:'Space Grotesk';src:url(fonts/spacegrotesk-latin.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrainsmono-latin.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--ink:#040404;--grey:#595a5a;--line:#D8D9D9;--bg:#F4F4F4;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--disp:'Space Grotesk','Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(circle,#e2e3e3 1px,transparent 1.5px);background-size:16px 16px;color:var(--ink);font:16px/1.6 'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.w{max-width:860px;margin:auto;padding:0 16px}
+header{position:sticky;top:10px;z-index:5;padding:10px 12px 0}
+header .w{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px;background:rgba(244,244,244,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(4,4,4,.08);border-radius:6px;padding:0 10px 0 16px}
+header img{height:30px;width:auto;display:block}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+nav a:last-child{background:var(--ink);color:#fff;padding:9px 14px;border-radius:4px}
+h1{font-family:var(--disp);font-weight:500;letter-spacing:-.035em;font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:64px 0 34px}
+h2{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin:64px 0 14px}
+h2::before{content:"( "}h2::after{content:" )"}
+.box{position:relative;background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 22px;margin:0 0 16px}
+.banner{display:flex;align-items:center;gap:16px;font-family:var(--disp);font-weight:500;font-size:clamp(1.15rem,3vw,1.5rem);letter-spacing:-.02em;padding:26px 26px;margin:28px 0 14px}
+.banner::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent);animation:led 1.6s ease-in-out infinite}
+.banner::after{content:"";position:absolute;inset:-26px;pointer-events:none;background:
+ linear-gradient(var(--ink),var(--ink)) 7px 0/1.5px 16px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 7px/16px 1.5px no-repeat,
+ linear-gradient(var(--ink),var(--ink)) calc(100% - 7px) 0/1.5px 16px no-repeat,linear-gradient(var(--ink),var(--ink)) 100% 7px/16px 1.5px no-repeat,
+ linear-gradient(var(--ink),var(--ink)) 7px 100%/1.5px 16px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 calc(100% - 7px)/16px 1.5px no-repeat,
+ linear-gradient(var(--ink),var(--ink)) calc(100% - 7px) 100%/1.5px 16px no-repeat,linear-gradient(var(--ink),var(--ink)) 100% calc(100% - 7px)/16px 1.5px no-repeat}
+@keyframes led{0%,100%{opacity:1}50%{opacity:.4}}
+.list{padding:4px 22px;counter-reset:svc}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);counter-increment:svc}.row:last-child{border:0}
+.row>span:first-child::before{content:counter(svc,decimal-leading-zero);display:inline-block;width:38px;font:500 12px var(--mono);color:#8a8b8b;letter-spacing:.04em}
+.s{color:var(--ink);font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;text-align:right;white-space:nowrap}
+.s:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent);margin-right:10px;vertical-align:1px}
+.operational{--c:#22c55e}.maintenance{--c:#3b82f6}.partial{--c:#f59e0b}.major{--c:#ef4444}.unknown{--c:#9ca3af}
+.m{color:var(--grey);font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;margin:6px 0}
+#checked{margin:0 0 26px}
+.body{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0}
+#notices .box h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent);margin-right:12px;vertical-align:2px}
+h3{margin:0;font-family:var(--disp);font-weight:500;font-size:1.1rem;letter-spacing:-.01em}
+details{border-top:1px solid var(--line);padding:16px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:var(--disp);font-weight:500;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font:400 18px var(--mono)}details[open] summary::after{content:"−"}
+details p{color:var(--grey);margin:12px 0 4px}details b{color:var(--ink);font-weight:600}
+footer{margin:64px 0 34px;padding-top:18px;border-top:1px solid var(--line);color:var(--grey);font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:560px){header{top:6px;padding:6px 8px 0}nav a{margin-left:12px}.banner::after{inset:-18px}h1{margin:44px 0 28px}}
+@media (prefers-reduced-motion:reduce){.banner::before{animation:none}}
+</style></head><body><header><div class="w"><a href="/"><img src="logo.svg" alt="Vagocat" width="128" height="30"></a><nav><a href="https://vagocat.com">Website</a><a href="https://vagocat.com/contact">Support</a></nav></div></header>
 <main class="w"><h1>Vagocat Service Status</h1><div id="banner" class="box banner unknown" role="status">Loading current status…</div><p class="m" id="checked"></p>
 <div id="notices"></div><div id="services" class="box list"></div>
 <h2>FAQs</h2>
